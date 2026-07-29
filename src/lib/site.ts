@@ -5,7 +5,7 @@
 
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-  "https://webapp-uiux-portfolio.vercel.app";
+  "https://uiux-designer-portfolio.vercel.app";
 
 export const profile = {
   name: "김도윤",
