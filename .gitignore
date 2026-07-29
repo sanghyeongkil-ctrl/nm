@@ -33,3 +33,6 @@ yarn-error.log*
 
 # local tooling (머신별 절대경로 포함)
 .claude
+
+.vercel
+.env*
