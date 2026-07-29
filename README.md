@@ -96,9 +96,17 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 
 ## 문의 폼
 
-백엔드가 없어, 입력값을 `mailto:` 링크로 조합해 메일 클라이언트를 여는 방식입니다.
-서버 수신이 필요하면 [`src/components/ContactForm.tsx`](src/components/ContactForm.tsx)의
-`handleSubmit`을 Route Handler나 Formspree 등 외부 서비스 호출로 바꾸면 됩니다.
+[Formspree](https://formspree.io) 로 비동기 전송합니다. 엔드포인트는
+[`src/lib/site.ts`](src/lib/site.ts) 의 `contactEndpoint` 한 곳에 있습니다.
+
+- `Accept: application/json` 헤더를 보내 리다이렉트 대신 JSON 응답을 받고,
+  페이지 이동 없이 폼 안에서 성공/실패를 표시합니다.
+- `_subject` 를 조합해 수신 메일 제목을 `[작업문의] 유형 - 이름` 형태로 만듭니다.
+- `_gotcha` 히든 필드로 스팸 봇을 걸러냅니다.
+- `<form action method="POST">` 를 함께 지정해, JS 가 없으면 Formspree 로 직접
+  POST 되는 폴백이 동작합니다.
+
+수신 메일 주소와 스팸 필터 설정은 Formspree 대시보드에서 관리합니다.
 
 ## Vercel 배포
 

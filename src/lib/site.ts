@@ -125,6 +125,9 @@ export const navItems: NavItem[] = [
   { href: "#contact", label: "작업문의" },
 ];
 
+/** 작업문의 폼 전송 엔드포인트 (Formspree) */
+export const contactEndpoint = "https://formspree.io/f/xdaqjere";
+
 export const contactChannels = [
   {
     label: "Email",
